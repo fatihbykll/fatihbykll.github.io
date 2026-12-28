@@ -328,7 +328,7 @@ html[lang=en] .portfolio article[data-group=Research]{--accent:#ffc993}
 .portfolio article[data-group]{overflow-wrap:anywhere}
 .portfolio .project-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:15px}
 .portfolio .project-links a{font-size:13px;font-weight:600;text-decoration:none;color:#c3dafa;padding:9px 0}
-.portfolio .project-links a.try{background:var(--accent);color:#0d1a30;padding:9px 12px;border-radius:9px}
+.portfolio .project-links a.readme{background:var(--accent);color:#0d1a30;padding:9px 12px;border-radius:9px}
 .portfolio .project-links a:hover{text-decoration:underline}
 .project-shot{display:block;margin-top:14px;border:1px solid #ffffff30;border-radius:10px;overflow:hidden;background:#091422}
 .project-shot img{display:block;width:100%;height:auto}

@@ -33,27 +33,27 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
       id:'tasks',
       group:'Web', mark:'board', repo: 'TaskManagementSystem',
       title: 'Task Management System',
-      description: "Create, edit and move tasks on the Angular Kanban board. Tasks stay in this browser. The .NET server, file uploads and team sync are disabled in this edition.",
+      description: "During my MilSOFT internship, I built an Angular and .NET Kanban board with comments, attachments, filters and real-time SignalR notifications.",
       tags: ['C#', '.NET Web API', 'PostgreSQL', 'SignalR']
     },
-    {"id": "netwatch", "repo": "netwatch-demo", "mark": "wave", "title": "NetWatch", "description": "Filter six fictional system events by priority. This offline dashboard collects no network data.", "tags": ["JavaScript", "CSS", "HTML"], "group": "Web"},
-    {"id": "cart", "repo": "e-eczane-demo", "mark": "screen", "title": "E-Eczane", "description": "Django and SQLite run in the browser. Add products, check stock limits and see the total. Reloading resets the cart.", "tags": ["Django", "SQLite", "Python"], "group": "Web"},
+    {"id": "netwatch", "repo": "netwatch-demo", "mark": "wave", "title": "NetWatch", "description": "I designed an offline event log that filters fictional system events by priority.", "tags": ["JavaScript", "CSS", "HTML"], "group": "Web"},
+    {"id": "cart", "repo": "e-eczane-demo", "mark": "screen", "title": "E-Eczane", "description": "I built a catalog and cart with Django and SQLite, then tested stock limits and session isolation.", "tags": ["Django", "SQLite", "Python"], "group": "Web"},
     {
       id:'library',
       group:'Mobile', mark:'books', repo: 'mobilprogramlama_proje',
       title: 'Library Reservations and Book Loans',
-      description: "Choose a desk on the Flutter floor plan, start a guest session and release the desk. This version uses in-memory data without Firebase or real bookings.",
+      description: "I built a Flutter app for students to choose desks on a floor plan and track reservations and borrowed books.",
       tags: ['Flutter', 'Dart', 'MVVM']
     },
-    {"id": "java", "repo": "veriyapilari-java", "mark": "code", "title": "Hash table in Java", "description": "Run the Java SimpleHashMap class compiled with TeaVM. Insert keys, update values and look up entries that share a bucket.", "tags": ["Java", "HashMap"], "group": "Course"},
+    {"id": "java", "repo": "veriyapilari", "mark": "code", "title": "Hash table in Java", "description": "I implemented SimpleHashMap in Java using separate chaining and tested how it handles collisions and updates.", "tags": ["Java", "HashMap"], "group": "Course"},
     {
       id:'chat',
       group:'Course', mark:'network', repo: 'kriptoloji',
       title: 'Cryptography and Network Security',
-      description: "Run the course project’s Caesar, Vigenère and MD5 modules on sample text. This edition excludes the server and file transfers.",
+      description: "For my cryptography course at KTÜ, I built a Python and Flask application that models communication between a client and a server.",
       tags: ['Python', 'Wireshark', 'Client–server']
     },
-    {"id": "csv", "repo": "betik_diller", "mark": "code", "title": "Scripting Languages", "description": "Run the course repository’s Python code to clean CSV records and calculate the mean age and counts by city.", "tags": ["Python", "CSV"], "group": "Course"},
+    {"id": "csv", "repo": "betik_diller", "mark": "code", "title": "Scripting Languages", "description": "This fork of Elif Can Bakkalaras’s course repository contains Python exercises in CSV cleaning, statistics and reporting.", "tags": ["Python", "CSV"], "group": "Course"},
     {"id": "os", "repo": "fatihbykll.github.io", "mark": "screen", "title": "fatihOS", "description": "Two video clips follow the scroll position. The laptop display opens into this interactive desktop.", "tags": ["JavaScript", "CSS", "HTML"], "group": "Web"}
   ];
   const academy = 'Cisco Networking Academy';
@@ -133,8 +133,7 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
             <p>${project.description}</p>
             <div class="chips">${project.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
             <div class="project-links">
-              <a class="try" href="${project.id==='os'?'en.html':project.id==='netwatch'?'demos/netwatch/':'apps/'+project.id+'/'}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
-              <a href="${github}/${project.repo}#readme" target="_blank" rel="noopener noreferrer">README ↗</a>
+              <a class="readme" href="${github}/${project.repo}#readme" target="_blank" rel="noopener noreferrer">README ↗</a>
               ${['tasks','cart'].includes(project.id)?`<a href="shots/${project.id==='tasks'?'angular':'django'}.jpg" target="_blank" rel="noopener noreferrer">App screenshot ↗</a>`:''}
               ${project.id==='csv'?'<a href="https://github.com/elifcanbakkalaras/betik_diller" target="_blank" rel="noopener noreferrer">Upstream ↗</a>':''}
             </div>
