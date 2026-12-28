@@ -53,7 +53,6 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
       description: "KTÜ Kriptoloji dersi için istemci ve sunucu arasındaki mesajlaşmayı modelleyen bir Python ve Flask uygulaması geliştirdim.",
       tags: ['Python', 'Wireshark', 'İstemci–sunucu']
     },
-    {"id": "csv", "repo": "betik_diller", "mark": "code", "title": "Betik Diller", "description": "Elif Can Bakkalaras’ın ders deposundan çatalladığım bu arşivde Python ile CSV temizleme, istatistik ve raporlama çalışmaları yer alıyor.", "tags": ["Python", "CSV"], "group": "Ders"},
     {"id": "os", "repo": "fatihbykll.github.io", "mark": "screen", "title": "fatihOS", "description": "İki video klibini kaydırmayla eşleştirdim. Laptop ekranına yaklaştığında bu etkileşimli masaüstü açılır.", "tags": ["JavaScript", "CSS", "HTML"], "group": "Web"}
   ];
   const academy = 'Cisco Networking Academy';
@@ -135,7 +134,6 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
             <div class="project-links">
               <a class="readme" href="${github}/${project.repo}#readme" target="_blank" rel="noopener noreferrer">README ↗</a>
               ${['tasks','cart'].includes(project.id)?`<a href="shots/${project.id==='tasks'?'angular':'django'}.jpg" target="_blank" rel="noopener noreferrer">Uygulama ekranı ↗</a>`:''}
-              ${project.id==='csv'?'<a href="https://github.com/elifcanbakkalaras/betik_diller" target="_blank" rel="noopener noreferrer">Orijinal depo ↗</a>':''}
             </div>
             <a class="project-shot" href="shots/${project.id}.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="shots/${project.id}.jpg" alt="${project.title} · Ekran görüntüsünü büyüt"></a>
           </article>`).join('')}

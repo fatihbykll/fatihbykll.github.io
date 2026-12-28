@@ -53,7 +53,6 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
       description: "For my cryptography course at KTÜ, I built a Python and Flask application that models communication between a client and a server.",
       tags: ['Python', 'Wireshark', 'Client–server']
     },
-    {"id": "csv", "repo": "betik_diller", "mark": "code", "title": "Scripting Languages", "description": "This fork of Elif Can Bakkalaras’s course repository contains Python exercises in CSV cleaning, statistics and reporting.", "tags": ["Python", "CSV"], "group": "Course"},
     {"id": "os", "repo": "fatihbykll.github.io", "mark": "screen", "title": "fatihOS", "description": "Two video clips follow the scroll position. The laptop display opens into this interactive desktop.", "tags": ["JavaScript", "CSS", "HTML"], "group": "Web"}
   ];
   const academy = 'Cisco Networking Academy';
@@ -135,7 +134,6 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
             <div class="project-links">
               <a class="readme" href="${github}/${project.repo}#readme" target="_blank" rel="noopener noreferrer">README ↗</a>
               ${['tasks','cart'].includes(project.id)?`<a href="shots/${project.id==='tasks'?'angular':'django'}.jpg" target="_blank" rel="noopener noreferrer">App screenshot ↗</a>`:''}
-              ${project.id==='csv'?'<a href="https://github.com/elifcanbakkalaras/betik_diller" target="_blank" rel="noopener noreferrer">Upstream ↗</a>':''}
             </div>
             <a class="project-shot" href="shots/${project.id}.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="shots/${project.id}.jpg" alt="${project.title} · Enlarge screenshot"></a>
           </article>`).join('')}
