@@ -317,3 +317,9 @@
 .startup input:checked{background:var(--accent)}
 .startup input:checked::before{transform:translateX(18px);background:#11213a}
 .win .wb [data-save]{margin-top:9px;color:#a7cfef}
+#langSwitch{padding:3px 6px;font:600 12px monospace;text-decoration:none;color:#abedff;border:1px solid #a1cbff55;border-radius:6px}
+#langSwitch:hover{background:#17334f}
+html[lang=en] .term .o:empty:before{content:"Type help or choose a shortcut above."}
+html[lang=en] .portfolio article[data-group=Mobile]{--accent:#7ee8cb}
+html[lang=en] .portfolio article[data-group=Course]{--accent:#d0afff}
+html[lang=en] .portfolio article[data-group=Research]{--accent:#ffc993}

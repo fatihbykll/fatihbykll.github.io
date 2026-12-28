@@ -38,7 +38,7 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
     {
       group:'Mobil', mark:'books', repo: 'mobilprogramlama_proje',
       title: 'Kütüphane Rezervasyonu ve Kitap Takibi',
-      description: 'Öğrenciler kat planında boş masaları canlı olarak görebilir, QR kodla masa ayırtabilir ve katalogdan kitap ödünç alabilir. Uygulama verileri önce cihazda saklar.',
+      description: 'Öğrenciler kat planında boş masaları canlı olarak görebilir, giriş koduyla masa ayırtabilir ve katalogdan kitap ödünç alabilir. Uygulama verileri önce cihazda saklar.',
       tags: ['Flutter', 'Dart', 'MVVM']
     },
     {
@@ -795,7 +795,7 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
   });
   if (reduce) intro.style.height = 'auto';
   layout();
-  if (directStart && !reduce) {
+  if ((directStart || location.hash==='#desktop') && !reduce) {
     history.scrollRestoration = 'manual';
     scrollTo({top:G.top + G.total, behavior:'instant'});
   }

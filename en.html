@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; connect-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatih Bıyıklı — Portfolio</title>
+<meta name="description" content="Software projects, network security research and CTF notes by Fatih Bıyıklı.">
+<link rel="preload" href="desktop.css" as="style">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" media="print" id="fontStyle">
+<style>
+/* VOICE: sinematik giriş, sonra sakin ve kullanışlı bir masaüstü. IDEA: ziyaretçi hacker'ın laptopuna oturur.
+   PICTURE: iki fotoğraf (yandan / laptop kameraya dönük) arasında kamera hareketi; sonunda laptop ekranı = mini işletim sistemi.
+   COLOUR: gece mavisi duvar kâğıdı, camgöbeği vurgu, koyu cam pencereler. TYPE: Space Grotesk arayüz, JetBrains Mono terminal.
+   LAYOUT: tek yapışkan sahne; sonunda laptop çerçevesi tüm pencereyi kaplar, içinde masaüstü, ikonlar, pencereler, dock. */
+:root{color-scheme:dark;--bg:#04111a;--glass:rgba(8,22,32,.92);--line:#16364a;--cy:#35e0ff;--ink:#e6f3f8;--dim:#93b3c2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#02060a;color:var(--ink);font:15px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#071827">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fatih Bıyıklı — fatihOS">
+<meta property="og:description" content="Yazılım projelerimi, ağ güvenliği araştırmalarımı ve eğitim historyimi fatihOS desktopnde keşfet.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Fatih Bıyıklı","sameAs":["https://github.com/fatihbykll","https://www.linkedin.com/in/fatihbykl/"],"affiliation":{"@type":"CollegeOrUniversity","name":"Karadeniz Technical University"}}
+</script>
+<style>
+#intro{position:relative;height:500vh;height:500svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#02060a}
+#cam{position:absolute;left:0;top:0;transform-origin:0 0}
+.shot{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;}
+#vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 70% 55%,transparent 45%,rgba(0,0,0,.55))}
+.cap{position:absolute;left:max(5vw,20px);top:max(4vh,20px);z-index:9}
+.cap b{display:block;font-size:clamp(20px,2.6vw,28px)}
+.cap span{font:13px "JetBrains Mono",monospace;color:var(--dim)}
+.hint{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);z-index:9;display:flex;flex-direction:column;align-items:center;gap:10px;font:13px "JetBrains Mono",monospace;color:var(--dim)}
+.hint i{width:1px;height:44px;background:linear-gradient(var(--cy),transparent);animation:drip 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{opacity:0}}
+.skip{position:absolute;right:max(5vw,20px);top:max(4vh,20px);z-index:9;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #23506a;background:rgba(2,10,16,.6);color:var(--ink);font:13px "JetBrains Mono",monospace;cursor:pointer}
+#bezel{position:absolute;inset:0;z-index:6;background:linear-gradient(#15181c,#0b0d10);opacity:0;pointer-events:none}
+#bezel::before{content:"";position:absolute;left:50%;top:max(4px,.55vw);width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#1d2630;box-shadow:0 0 0 2px #0e1318}
+#bezel span{position:absolute;left:0;right:0;bottom:max(6px,.9vw);text-align:center;font:600 11px "Space Grotesk",sans-serif;letter-spacing:.2em;color:#3a4652}
+</style>
+<style>
+#os{position:fixed;left:0;top:0;transform-origin:0 0;z-index:7;overflow:hidden;pointer-events:none;border-radius:6px;
+  background:radial-gradient(70% 60% at 75% 20%,#0d3550 0,transparent 70%),radial-gradient(60% 60% at 10% 90%,#0a2534 0,transparent 70%),#030d14;
+  font-size:14px;visibility:hidden}
+#os.live{pointer-events:auto}
+#os:not(.live) .win,#os:not(.live) .dock{backdrop-filter:none}
+#os:not(.live) .win{animation:none}
+#glare{position:absolute;inset:0;z-index:900;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%),rgba(0,6,12,.25)}
+#os::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(53,224,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(53,224,255,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+.wm{position:absolute;right:6%;bottom:16%;font:700 clamp(60px,12vw,180px)/1 "JetBrains Mono",monospace;color:rgba(53,224,255,.05);pointer-events:none;user-select:none}
+.bar{position:absolute;left:0;right:0;top:0;height:30px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;background:rgba(2,8,13,.85);border-bottom:1px solid #0f2633;font-size:13px;z-index:500}
+.bar .l{display:flex;gap:14px;align-items:center;white-space:nowrap;overflow:hidden}
+.bar b{font:700 13px "JetBrains Mono",monospace}.bar b i{color:var(--cy);font-style:normal}
+.bar .r{display:flex;gap:12px;align-items:center;color:var(--dim);white-space:nowrap}
+.bar svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.icons{position:absolute;left:14px;top:46px;display:grid;grid-auto-flow:row;gap:6px;z-index:1}
+.ico{width:92px;min-height:84px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border:1px solid transparent;border-radius:10px;background:none;cursor:pointer;text-align:center;font-size:13px;color:var(--ink)}
+.ico:hover,.ico:focus-visible{background:rgba(53,224,255,.08);border-color:rgba(53,224,255,.25);outline:none}
+.ico span.g{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(160deg,#123a50,#08202e);border:1px solid #1c4a62;box-shadow:0 8px 20px -10px #000}
+.ico svg,.dock svg{width:24px;height:24px;stroke:var(--cy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:16px;background:rgba(4,16,24,.8);border:1px solid #16364a;backdrop-filter:blur(10px);z-index:500}
+.dock button{position:relative;width:44px;height:44px;border-radius:11px;border:0;background:#0b2230;display:grid;place-items:center;cursor:pointer}
+.dock button:hover,.dock button:focus-visible{background:#123a50;outline:none}
+.dock button.on::after{content:"";position:absolute;bottom:-3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--cy)}
+.win{position:absolute;display:flex;flex-direction:column;background:var(--glass);border:1px solid #1b4258;border-radius:12px;box-shadow:0 30px 70px -20px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.4);overflow:hidden;backdrop-filter:blur(12px);animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
+.win.min{display:none}
+.tb{height:38px;flex:none;display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;background:rgba(10,30,42,.9);border-bottom:1px solid #16364a;cursor:grab;user-select:none;touch-action:none}
+.tb:active{cursor:grabbing}
+.tb .t{flex:1;font:500 13px "Space Grotesk",sans-serif;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win.top .tb .t{color:var(--ink)}
+.tb button{width:30px;height:30px;border:0;border-radius:7px;background:none;color:var(--dim);cursor:pointer;display:grid;place-items:center}
+.tb button:hover,.tb button:focus-visible{background:#163a4e;color:var(--ink);outline:none}
+.tb button.x:hover{background:#7a2230}
+.wb{flex:1;overflow:auto;padding:18px 20px}
+.wb h2{margin:0 0 8px;font-size:24px;line-height:1.1}
+.wb p{margin:0 0 12px;color:#c3d9e2}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
+.facts div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#061924}
+.facts small{display:block;color:var(--dim);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.chips span{font:12px "JetBrains Mono",monospace;padding:5px 10px;border-radius:999px;background:#0c2635;color:#d3e8f0}
+.wb h3{margin:0;font-size:15px;color:var(--cy);font-weight:500}
+/* dosya yöneticisi */
+.fm{display:flex;height:100%;margin:-18px -20px}
+.fm nav{flex:none;width:140px;padding:12px 8px;border-right:1px solid #16364a;background:rgba(3,13,20,.6);display:flex;flex-direction:column;gap:2px}
+.fm nav button{min-height:36px;text-align:left;padding:0 10px;border:0;border-radius:7px;background:none;color:var(--dim);cursor:pointer;font-size:13px}
+.fm nav button[aria-pressed=true]{background:#123a50;color:var(--ink)}
+.fm .list{flex:1;overflow:auto;padding:10px}
+.fm .f{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:none;cursor:pointer;color:var(--ink)}
+.fm .f:hover,.fm .f:focus-visible{background:#0b2433;border-color:#1b4258;outline:none}
+.fm .f b{font:500 13px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.fm .f em{font:11px "JetBrains Mono",monospace;font-style:normal;color:#02101a;background:var(--cy);padding:1px 7px;border-radius:5px;align-self:center}
+.fm .f small{grid-column:1/-1;color:var(--dim);font-size:12.5px}
+.doc{font-size:14px}.doc .meta{font:12px "JetBrains Mono",monospace;color:var(--dim);margin-bottom:10px}
+.back{min-height:36px;padding:0 12px;margin-bottom:12px;border:1px solid #1b4258;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+/* terminal */
+.term{background:#020a0f;padding:14px 16px;font:13px/1.65 "JetBrains Mono",monospace;color:#bfe9f5;cursor:text}
+.term .o{white-space:pre-wrap;word-break:break-word}
+.term .p{color:var(--cy)}.term .e{color:#ff8a8a}.term .d{color:var(--dim)}
+.term form{display:flex;gap:8px}
+.term input{flex:1;background:none;border:0;outline:none;color:var(--ink);font:inherit;padding:0;font-size:16px}
+@media (max-width:700px){.icons{grid-template-columns:repeat(4,1fr);left:8px;right:8px}.ico{width:auto;min-height:76px}.fm nav{width:100px}.wm{display:none}}
+</style><link rel="stylesheet" href="desktop.css">
+<link rel="canonical" href="https://fatihbykll.github.io/en.html">
+<meta property="og:url" content="https://fatihbykll.github.io/en.html">
+<meta property="og:image" content="https://fatihbykll.github.io/final.png">
+<meta property="og:image:alt" content="Opening scene of the fatihOS portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="tr" href="https://fatihbykll.github.io/">
+<link rel="alternate" hreflang="en" href="https://fatihbykll.github.io/en.html">
+</head>
+<body>
+<h1 class="sr-only">Fatih Bıyıklı — Software engineering and cybersecurity portfolio</h1>
+<noscript><style>#intro,#os{display:none!important}</style><main style="padding:24px"><h2>Fatih Bıyıklı</h2><p>I study software engineering at Karadeniz Technical University and research industrial networks.</p><a href="https://github.com/fatihbykll">Projects</a> · <a href="CV-Fatih-Biyikli.pdf">CV</a> · <a href="mailto:fatihhbykl@gmail.com">Contact</a></main></noscript>
+
+
+<section id="intro" aria-label="Portfolio">
+<div class="stage" id="stage">
+  <div class="cap" id="cap"><b>Fatih Bıyıklı</b><span>~/portfolio</span></div>
+  <button class="skip" id="skip" type="button">Skip intro</button>
+
+  <div id="cam" aria-hidden="true">
+    <video class="shot" id="first" muted playsinline preload="auto" data-src="1asama.mp4"></video>
+    <video class="shot" id="second" muted playsinline preload="auto" data-src="02asama.mp4" style="visibility:hidden"></video>
+    <img class="shot" id="still" data-src="final.png" alt="" style="visibility:hidden">
+  </div>
+  <div id="vig"></div>
+  <div class="hint" id="hint"><span>scroll down</span><i></i></div>
+  <div id="bezel"><span>FATIHBOOK</span></div>
+</div>
+</section>
+
+<!-- ============ MİNİ İŞLETİM SİSTEMİ ============ -->
+
+
+<div id="os" role="application" aria-label="fatihOS desktop">
+  <div id="glare"></div>
+
+  <div class="bar">
+    <div class="l"><b>fatih<i>OS</i></b><span id="active" style="color:var(--dim)">Desktop</span></div>
+    <div class="r">
+      <a id="langSwitch" href="index.html#desktop" aria-label="Türkçe">TR</a>
+      <button type="button" id="showDesk" aria-label="Show desktop" title="Show desktop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8M12 18v3"/></svg></button>
+      <span id="today"></span>
+      <span id="clock">--:--</span>
+    </div>
+  </div>
+  <div class="icons" id="icons"></div>
+  <div id="wins"></div>
+  <div class="dock" id="dock"></div>
+</div>
+
+<script src="fatihOS.en.js"></script>
+</body>
+</html>
