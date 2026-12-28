@@ -33,27 +33,27 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
       id:'tasks',
       group:'Web', mark:'board', repo: 'TaskManagementSystem',
       title: 'Görev Yönetim Sistemi',
-      description: 'MilSOFT yaz stajımda geliştirdiğim uygulamada görevleri Kanban panosunda sürükleyerek düzenleyebilir, görevlere yorum ve dosya ekleyebilirsin. SignalR bildirimleri anlık iletir.',
+      description: "Angular ile görev oluştur, düzenle ve Kanban panosunda taşı. Kayıtlar bu tarayıcıda kalır. .NET sunucusu, dosya yükleme ve ekip senkronizasyonu bu sürümde kapalıdır.",
       tags: ['C#', '.NET Web API', 'PostgreSQL', 'SignalR']
     },
     {"id": "netwatch", "repo": "netwatch-demo", "mark": "wave", "title": "NetWatch", "description": "Altı kurgusal sistem olayını önceliğe göre filtrele. Panel çevrimdışı çalışır ve gerçek ağ verisi toplamaz.", "tags": ["JavaScript", "CSS", "HTML"], "group": "Web"},
-    {"id": "cart", "repo": "e-eczane-demo", "mark": "screen", "title": "E-Eczane", "description": "Django kataloğunda sepet oturuma özel tutulur. Önizlemede örnek ürünlerle stok sınırını ve toplam tutarı deneyebilirsin.", "tags": ["Django", "SQLite", "Python"], "group": "Web"},
+    {"id": "cart", "repo": "e-eczane-demo", "mark": "screen", "title": "E-Eczane", "description": "Django ve SQLite tarayıcıda çalışır. Ürün ekle, stok sınırını dene ve sepet toplamını kontrol et. Sayfa yenilenince sepet sıfırlanır.", "tags": ["Django", "SQLite", "Python"], "group": "Web"},
     {
       id:'library',
       group:'Mobil', mark:'books', repo: 'mobilprogramlama_proje',
       title: 'Kütüphane Rezervasyonu ve Kitap Takibi',
-      description: 'Öğrenciler kat planında boş masaları canlı olarak görebilir, giriş koduyla masa ayırtabilir ve katalogdan kitap ödünç alabilir. Uygulama verileri önce cihazda saklar.',
+      description: "Flutter masa haritasından bir masa seç, misafir oturumu başlat ve masayı bırak. Firebase ve gerçek rezervasyonlar kapalıdır.",
       tags: ['Flutter', 'Dart', 'MVVM']
     },
-    {"id": "java", "repo": "veriyapilari-java", "mark": "code", "title": "Java ile sözlük yapısı", "description": "1 ve 16 aynı bölmeye düştüğünde iki değer nasıl korunur? Anahtar ekleyerek çakışmaların nasıl çözüldüğünü gör.", "tags": ["Java", "HashMap"], "group": "Ders"},
+    {"id": "java", "repo": "veriyapilari-java", "mark": "code", "title": "Java ile sözlük yapısı", "description": "Java ile yazdığım SimpleHashMap sınıfını TeaVM ile derledim. Anahtar ekle, değerini güncelle ve çakışan kayıtları bul.", "tags": ["Java", "HashMap"], "group": "Ders"},
     {
       id:'chat',
       group:'Ders', mark:'network', repo: 'kriptoloji',
       title: 'Kriptoloji ve Ağ Güvenliği',
-      description: 'KTÜ Kriptoloji dersi için hazırlanan web uygulaması, istemci ve sunucu arasındaki mesajlaşmayı simüle ediyor. Şifreli trafiği Wireshark üzerinden incelemek mümkün.',
+      description: "Ders projesinin Sezar, Vigenère ve MD5 modüllerini örnek metinle çalıştır. Bu sürümde sunucu ve dosya aktarımı yoktur.",
       tags: ['Python', 'Wireshark', 'İstemci–sunucu']
     },
-    {"id": "csv", "repo": "betik_diller", "mark": "code", "title": "Betik Diller", "description": "Elif Can Bakkalaras’ın ders deposundan çatalladığım Python alıştırmaları. Önizlemede örnek CSV satırlarını temizle.", "tags": ["Python", "CSV"], "group": "Ders"},
+    {"id": "csv", "repo": "betik_diller", "mark": "code", "title": "Betik Diller", "description": "Ders deposundaki Python koduyla CSV kayıtlarını temizle, yaş ortalamasını ve şehir dağılımını hesapla.", "tags": ["Python", "CSV"], "group": "Ders"},
     {"id": "os", "repo": "fatihbykll.github.io", "mark": "screen", "title": "fatihOS", "description": "İki video klibini kaydırmayla eşleştirdim. Laptop ekranına yaklaştığında bu etkileşimli masaüstü açılır.", "tags": ["JavaScript", "CSS", "HTML"], "group": "Web"}
   ];
   const academy = 'Cisco Networking Academy';
@@ -133,7 +133,7 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
             <p>${project.description}</p>
             <div class="chips">${project.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
             <div class="project-links">
-              <a class="try" href="${project.id==='os'?'./':project.id==='netwatch'?'demos/netwatch/':'demos/?id='+project.id+'&amp;lang=tr'}" target="_blank" rel="noopener noreferrer">${['os','netwatch'].includes(project.id)?'Canlı demo':'Etkileşimli önizleme'} ↗</a>
+              <a class="try" href="${project.id==='os'?'./':project.id==='netwatch'?'demos/netwatch/':'apps/'+project.id+'/'}" target="_blank" rel="noopener noreferrer">Canlı demo ↗</a>
               <a href="${github}/${project.repo}#readme" target="_blank" rel="noopener noreferrer">README ↗</a>
               ${['tasks','cart'].includes(project.id)?`<a href="shots/${project.id==='tasks'?'angular':'django'}.jpg" target="_blank" rel="noopener noreferrer">Uygulama ekranı ↗</a>`:''}
               ${project.id==='csv'?'<a href="https://github.com/elifcanbakkalaras/betik_diller" target="_blank" rel="noopener noreferrer">Orijinal depo ↗</a>':''}

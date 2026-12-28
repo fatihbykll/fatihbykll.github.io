@@ -33,27 +33,27 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
       id:'tasks',
       group:'Web', mark:'board', repo: 'TaskManagementSystem',
       title: 'Task Management System',
-      description: 'I built this Kanban board during my MilSOFT internship. Team members can move tasks, attach files and comment on cards. SignalR delivers live updates.',
+      description: "Create, edit and move tasks on the Angular Kanban board. Tasks stay in this browser. The .NET server, file uploads and team sync are disabled in this edition.",
       tags: ['C#', '.NET Web API', 'PostgreSQL', 'SignalR']
     },
     {"id": "netwatch", "repo": "netwatch-demo", "mark": "wave", "title": "NetWatch", "description": "Filter six fictional system events by priority. This offline dashboard collects no network data.", "tags": ["JavaScript", "CSS", "HTML"], "group": "Web"},
-    {"id": "cart", "repo": "e-eczane-demo", "mark": "screen", "title": "E-Eczane", "description": "The Django catalog keeps a separate cart for each session. Try the stock limits and totals with sample products.", "tags": ["Django", "SQLite", "Python"], "group": "Web"},
+    {"id": "cart", "repo": "e-eczane-demo", "mark": "screen", "title": "E-Eczane", "description": "Django and SQLite run in the browser. Add products, check stock limits and see the total. Reloading resets the cart.", "tags": ["Django", "SQLite", "Python"], "group": "Web"},
     {
       id:'library',
       group:'Mobile', mark:'books', repo: 'mobilprogramlama_proje',
       title: 'Library Reservations and Book Loans',
-      description: 'Students can check desk availability, enter a library code, reserve a desk and borrow books. The app stores data locally.',
+      description: "Choose a desk on the Flutter floor plan, start a guest session and release the desk. This version uses in-memory data without Firebase or real bookings.",
       tags: ['Flutter', 'Dart', 'MVVM']
     },
-    {"id": "java", "repo": "veriyapilari-java", "mark": "code", "title": "Hash table in Java", "description": "What happens when 1 and 16 land in the same bucket? Add keys to see how separate chaining handles collisions.", "tags": ["Java", "HashMap"], "group": "Course"},
+    {"id": "java", "repo": "veriyapilari-java", "mark": "code", "title": "Hash table in Java", "description": "Run the Java SimpleHashMap class compiled with TeaVM. Insert keys, update values and look up entries that share a bucket.", "tags": ["Java", "HashMap"], "group": "Course"},
     {
       id:'chat',
       group:'Course', mark:'network', repo: 'kriptoloji',
       title: 'Cryptography and Network Security',
-      description: 'This course project simulates communication between a client and a server. The encrypted traffic can be viewed in Wireshark.',
+      description: "Run the course project’s Caesar, Vigenère and MD5 modules on sample text. This edition excludes the server and file transfers.",
       tags: ['Python', 'Wireshark', 'Client–server']
     },
-    {"id": "csv", "repo": "betik_diller", "mark": "code", "title": "Scripting Languages", "description": "Python exercises from my fork of Elif Can Bakkalaras’s course repository. Try cleaning sample CSV rows.", "tags": ["Python", "CSV"], "group": "Course"},
+    {"id": "csv", "repo": "betik_diller", "mark": "code", "title": "Scripting Languages", "description": "Run the course repository’s Python code to clean CSV records and calculate the mean age and counts by city.", "tags": ["Python", "CSV"], "group": "Course"},
     {"id": "os", "repo": "fatihbykll.github.io", "mark": "screen", "title": "fatihOS", "description": "Two video clips follow the scroll position. The laptop display opens into this interactive desktop.", "tags": ["JavaScript", "CSS", "HTML"], "group": "Web"}
   ];
   const academy = 'Cisco Networking Academy';
@@ -133,7 +133,7 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
             <p>${project.description}</p>
             <div class="chips">${project.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
             <div class="project-links">
-              <a class="try" href="${project.id==='os'?'en.html':project.id==='netwatch'?'demos/netwatch/':'demos/?id='+project.id+'&amp;lang=en'}" target="_blank" rel="noopener noreferrer">${['os','netwatch'].includes(project.id)?'Live demo':'Interactive preview'} ↗</a>
+              <a class="try" href="${project.id==='os'?'en.html':project.id==='netwatch'?'demos/netwatch/':'apps/'+project.id+'/'}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
               <a href="${github}/${project.repo}#readme" target="_blank" rel="noopener noreferrer">README ↗</a>
               ${['tasks','cart'].includes(project.id)?`<a href="shots/${project.id==='tasks'?'angular':'django'}.jpg" target="_blank" rel="noopener noreferrer">App screenshot ↗</a>`:''}
               ${project.id==='csv'?'<a href="https://github.com/elifcanbakkalaras/betik_diller" target="_blank" rel="noopener noreferrer">Upstream ↗</a>':''}
