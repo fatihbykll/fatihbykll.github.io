@@ -30,23 +30,31 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
   const github = 'https://github.com/fatihbykll';
   const projects = [
     {
+      id:'tasks',
       group:'Web', mark:'board', repo: 'TaskManagementSystem',
       title: 'Görev Yönetim Sistemi',
       description: 'MilSOFT yaz stajımda geliştirdiğim uygulamada görevleri Kanban panosunda sürükleyerek düzenleyebilir, görevlere yorum ve dosya ekleyebilirsin. SignalR bildirimleri anlık iletir.',
       tags: ['C#', '.NET Web API', 'PostgreSQL', 'SignalR']
     },
+    {"id": "netwatch", "repo": "netwatch-demo", "mark": "wave", "title": "NetWatch", "description": "Altı kurgusal sistem olayını önceliğe göre filtrele. Panel çevrimdışı çalışır ve gerçek ağ verisi toplamaz.", "tags": ["JavaScript", "CSS", "HTML"], "group": "Web"},
+    {"id": "cart", "repo": "e-eczane-demo", "mark": "screen", "title": "E-Eczane", "description": "Django kataloğunda sepet oturuma özel tutulur. Önizlemede örnek ürünlerle stok sınırını ve toplam tutarı deneyebilirsin.", "tags": ["Django", "SQLite", "Python"], "group": "Web"},
     {
+      id:'library',
       group:'Mobil', mark:'books', repo: 'mobilprogramlama_proje',
       title: 'Kütüphane Rezervasyonu ve Kitap Takibi',
       description: 'Öğrenciler kat planında boş masaları canlı olarak görebilir, giriş koduyla masa ayırtabilir ve katalogdan kitap ödünç alabilir. Uygulama verileri önce cihazda saklar.',
       tags: ['Flutter', 'Dart', 'MVVM']
     },
+    {"id": "java", "repo": "veriyapilari-java", "mark": "code", "title": "Java ile sözlük yapısı", "description": "1 ve 16 aynı bölmeye düştüğünde iki değer nasıl korunur? Anahtar ekleyerek çakışmaların nasıl çözüldüğünü gör.", "tags": ["Java", "HashMap"], "group": "Ders"},
     {
+      id:'chat',
       group:'Ders', mark:'network', repo: 'kriptoloji',
       title: 'Kriptoloji ve Ağ Güvenliği',
       description: 'KTÜ Kriptoloji dersi için hazırlanan web uygulaması, istemci ve sunucu arasındaki mesajlaşmayı simüle ediyor. Şifreli trafiği Wireshark üzerinden incelemek mümkün.',
       tags: ['Python', 'Wireshark', 'İstemci–sunucu']
-    }
+    },
+    {"id": "csv", "repo": "betik_diller", "mark": "code", "title": "Betik Diller", "description": "Elif Can Bakkalaras’ın ders deposundan çatalladığım Python alıştırmaları. Önizlemede örnek CSV satırlarını temizle.", "tags": ["Python", "CSV"], "group": "Ders"},
+    {"id": "os", "repo": "fatihbykll.github.io", "mark": "screen", "title": "fatihOS", "description": "İki video klibini kaydırmayla eşleştirdim. Laptop ekranına yaklaştığında bu etkileşimli masaüstü açılır.", "tags": ["JavaScript", "CSS", "HTML"], "group": "Web"}
   ];
   const academy = 'Cisco Networking Academy';
   const credentials = [
@@ -116,7 +124,7 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
       </div>` },
     projects: { name: 'Projelerim', icon: 'projects', w: 690, h: 590, html: () => `
       <div class="portfolio">
-        <header><h2>Projelerim <output aria-label="Gösterilen proje sayısı">6</output></h2><a href="${github}?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a></header>
+        <header><h2>Projelerim <output aria-label="Gösterilen proje sayısı">${projects.length+1}</output></h2><a href="${github}?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a></header>
         ${filters(['Web','Mobil','Ders','Araştırma'])}
         ${projects.map(project => `
           <article data-group="${project.group}">
@@ -124,12 +132,15 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
             <h3><a href="${github}/${project.repo}" target="_blank" rel="noopener noreferrer">${project.title} ↗</a></h3>
             <p>${project.description}</p>
             <div class="chips">${project.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
+            <div class="project-links">
+              <a class="try" href="${project.id==='os'?'./':project.id==='netwatch'?'demos/netwatch/':'demos/?id='+project.id+'&amp;lang=tr'}" target="_blank" rel="noopener noreferrer">${['os','netwatch'].includes(project.id)?'Canlı demo':'Etkileşimli önizleme'} ↗</a>
+              <a href="${github}/${project.repo}#readme" target="_blank" rel="noopener noreferrer">README ↗</a>
+              ${['tasks','cart'].includes(project.id)?`<a href="shots/${project.id==='tasks'?'angular':'django'}.jpg" target="_blank" rel="noopener noreferrer">Uygulama ekranı ↗</a>`:''}
+              ${project.id==='csv'?'<a href="https://github.com/elifcanbakkalaras/betik_diller" target="_blank" rel="noopener noreferrer">Orijinal depo ↗</a>':''}
+            </div>
+            <a class="project-shot" href="shots/${project.id}.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="shots/${project.id}.jpg" alt="${project.title} · Ekran görüntüsünü büyüt"></a>
           </article>`).join('')}
-        <article data-group="Web">${mark('screen')}<small>Web / Portfolyo</small><h3>fatihOS</h3><p>Kaydırma hareketini iki video klibiyle eşleştirdim. Kamera laptopa yaklaştığında ekranın yerini bu etkileşimli masaüstü alıyor.</p><div class="chips"><span>JavaScript</span><span>CSS</span><span>HTML</span></div></article>
         <article data-group="Araştırma">${mark('wave')}<small>Devam eden araştırma</small><h3>Endüstriyel ağlarda anomali tespiti</h3><p>Endüstriyel kontrol sistemlerinde ağ trafiğinin olağan davranıştan ne zaman saptığını araştırıyorum.</p></article>
-        <article data-group="Ders">${mark('code')}<small>Ders / 2025–2026</small><h3>Betik Diller</h3>
-          <p><a href="${github}/betik_diller" target="_blank" rel="noopener noreferrer">GitHub’daki kopyam ↗</a> · <a href="https://github.com/elifcanbakkalaras/betik_diller" target="_blank" rel="noopener noreferrer">Orijinal depo ↗</a></p>
-        </article>
       </div>` },
     experience: { name: 'Deneyim', icon: 'experience', w: 595, h: 640, html: () => `
       ${panelTitle('experience','Eğitim ve deneyim')}

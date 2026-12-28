@@ -30,23 +30,31 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
   const github = 'https://github.com/fatihbykll';
   const projects = [
     {
+      id:'tasks',
       group:'Web', mark:'board', repo: 'TaskManagementSystem',
       title: 'Task Management System',
       description: 'I built this Kanban board during my MilSOFT internship. Team members can move tasks, attach files and comment on cards. SignalR delivers live updates.',
       tags: ['C#', '.NET Web API', 'PostgreSQL', 'SignalR']
     },
+    {"id": "netwatch", "repo": "netwatch-demo", "mark": "wave", "title": "NetWatch", "description": "Filter six fictional system events by priority. This offline dashboard collects no network data.", "tags": ["JavaScript", "CSS", "HTML"], "group": "Web"},
+    {"id": "cart", "repo": "e-eczane-demo", "mark": "screen", "title": "E-Eczane", "description": "The Django catalog keeps a separate cart for each session. Try the stock limits and totals with sample products.", "tags": ["Django", "SQLite", "Python"], "group": "Web"},
     {
+      id:'library',
       group:'Mobile', mark:'books', repo: 'mobilprogramlama_proje',
       title: 'Library Reservations and Book Loans',
       description: 'Students can check desk availability, enter a library code, reserve a desk and borrow books. The app stores data locally.',
       tags: ['Flutter', 'Dart', 'MVVM']
     },
+    {"id": "java", "repo": "veriyapilari-java", "mark": "code", "title": "Hash table in Java", "description": "What happens when 1 and 16 land in the same bucket? Add keys to see how separate chaining handles collisions.", "tags": ["Java", "HashMap"], "group": "Course"},
     {
+      id:'chat',
       group:'Course', mark:'network', repo: 'kriptoloji',
       title: 'Cryptography and Network Security',
       description: 'This course project simulates communication between a client and a server. The encrypted traffic can be viewed in Wireshark.',
       tags: ['Python', 'Wireshark', 'Client–server']
-    }
+    },
+    {"id": "csv", "repo": "betik_diller", "mark": "code", "title": "Scripting Languages", "description": "Python exercises from my fork of Elif Can Bakkalaras’s course repository. Try cleaning sample CSV rows.", "tags": ["Python", "CSV"], "group": "Course"},
+    {"id": "os", "repo": "fatihbykll.github.io", "mark": "screen", "title": "fatihOS", "description": "Two video clips follow the scroll position. The laptop display opens into this interactive desktop.", "tags": ["JavaScript", "CSS", "HTML"], "group": "Web"}
   ];
   const academy = 'Cisco Networking Academy';
   const credentials = [
@@ -116,7 +124,7 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
       </div>` },
     projects: { name: 'Projects', icon: 'projects', w: 690, h: 590, html: () => `
       <div class="portfolio">
-        <header><h2>Projects <output aria-label="Visible projects">6</output></h2><a href="${github}?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a></header>
+        <header><h2>Projects <output aria-label="Visible projects">${projects.length+1}</output></h2><a href="${github}?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a></header>
         ${filters(['Web','Mobile','Course','Research'])}
         ${projects.map(project => `
           <article data-group="${project.group}">
@@ -124,12 +132,15 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
             <h3><a href="${github}/${project.repo}" target="_blank" rel="noopener noreferrer">${project.title} ↗</a></h3>
             <p>${project.description}</p>
             <div class="chips">${project.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
+            <div class="project-links">
+              <a class="try" href="${project.id==='os'?'en.html':project.id==='netwatch'?'demos/netwatch/':'demos/?id='+project.id+'&amp;lang=en'}" target="_blank" rel="noopener noreferrer">${['os','netwatch'].includes(project.id)?'Live demo':'Interactive preview'} ↗</a>
+              <a href="${github}/${project.repo}#readme" target="_blank" rel="noopener noreferrer">README ↗</a>
+              ${['tasks','cart'].includes(project.id)?`<a href="shots/${project.id==='tasks'?'angular':'django'}.jpg" target="_blank" rel="noopener noreferrer">App screenshot ↗</a>`:''}
+              ${project.id==='csv'?'<a href="https://github.com/elifcanbakkalaras/betik_diller" target="_blank" rel="noopener noreferrer">Upstream ↗</a>':''}
+            </div>
+            <a class="project-shot" href="shots/${project.id}.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="shots/${project.id}.jpg" alt="${project.title} · Enlarge screenshot"></a>
           </article>`).join('')}
-        <article data-group="Web">${mark('screen')}<small>Web / Portfolio</small><h3>fatihOS</h3><p>I synced two clips to scrolling. As the camera approaches the laptop, this interactive desktop takes over.</p><div class="chips"><span>JavaScript</span><span>CSS</span><span>HTML</span></div></article>
         <article data-group="Research">${mark('wave')}<small>Ongoing research</small><h3>Anomaly detection in industrial networks</h3><p>I study how to detect unusual network traffic in industrial control systems.</p></article>
-        <article data-group="Course">${mark('code')}<small>Course / 2025–2026</small><h3>Scripting Languages</h3>
-          <p><a href="${github}/betik_diller" target="_blank" rel="noopener noreferrer">My fork ↗</a> · <a href="https://github.com/elifcanbakkalaras/betik_diller" target="_blank" rel="noopener noreferrer">Original repository ↗</a></p>
-        </article>
       </div>` },
     experience: { name: 'Experience', icon: 'experience', w: 595, h: 640, html: () => `
       ${panelTitle('experience','Education and experience')}
