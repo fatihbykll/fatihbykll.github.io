@@ -204,7 +204,7 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
       <div class="papers">${[['flow','Current'],['orbit','Orbit'],['aurora','Northern lights'],['grid','Night grid']].map(([id,label])=>`<button data-theme="${id}"><span></span>${label}</button>`).join('')}</div>
       <h3>Startup</h3>
       <label class="startup"><span>Skip the intro on future visits</span><input type="checkbox" data-direct></label>
-      <p role="status" data-save></p>` }
+      <analytics-choice></analytics-choice><p role="status" data-save></p>` }
   };
 
   /* ================= PENCERE YÖNETİCİSİ ================= */
