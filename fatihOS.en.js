@@ -641,6 +641,9 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
     };
   }
   const seekFirst = bindVideo(first);
+  for (const event of ['wheel','touchstart','keydown','pointermove']) {
+    window.addEventListener(event, () => loadShot(first), {once:true, passive:true});
+  }
   const seekSecond = bindVideo(second);
   const intro = document.getElementById('intro'), stage = document.getElementById('stage'), cam = document.getElementById('cam');
 
@@ -711,7 +714,7 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
 
     const ui = (1 - clamp(p / .06)).toFixed(3);
     if (p < 1) {
-      loadShot(first);
+      if (p > 0) loadShot(first);
       if (p > 0) {
         loadShot(second);
         loadShot(still);
