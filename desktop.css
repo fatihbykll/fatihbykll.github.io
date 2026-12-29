@@ -367,3 +367,16 @@ html[lang=en] .portfolio article[data-group=Research]{--accent:#ffc993}
 @media(prefers-reduced-motion:reduce){
  #dock button,#icons .g,.win{transition:none}
 }
+
+dialog.analytics-dialog{padding:0;max-height:92dvh;width:min(92vw,450px);overflow:auto;box-shadow:0 24px 80px #000a}
+.analytics-dialog header,.analytics-dialog footer{display:flex;align-items:center;gap:12px}
+.analytics-dialog header{justify-content:space-between;background:#10293b;border-bottom:1px solid #24506a;padding:0 8px 0 20px;font:14px monospace}
+.analytics-dialog header button{margin:0;background:none;border:none;font-size:22px;width:44px}
+.analytics-dialog section{padding:clamp(16px,4vw,26px)}
+.analytics-dialog svg,.analytics-dialog b{color:#55e2ff}
+.analytics-dialog h2{margin:10px 0;font-size:clamp(20px,4vw,24px);line-height:1.25}
+.analytics-dialog p{color:#c1d6e4;font-size:15px;margin:12px 0}
+.analytics-dialog a{font-size:14px}
+.analytics-dialog footer{margin-top:22px}
+.analytics-dialog footer button{flex:1;margin:0;font:600 15px system-ui}
+.analytics-dialog button:hover,.analytics-dialog button:focus-visible{background:#164562;outline:2px solid #70e8ff}
