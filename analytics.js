@@ -46,7 +46,10 @@
             window['ga-disable-'+id]=true;
             for(const cookie of document.cookie.split(';')){
               const name=cookie.split('=')[0].trim();
-              if(name==='_ga'||name==='_ga_'+id.slice(2))document.cookie=name+'=; Max-Age=0; Path=/';
+              if(name==='_ga'||name==='_ga_'+id.slice(2)){
+                for(const scope of ['', '; Domain='+location.hostname])
+                  document.cookie=name+'=; Max-Age=0; Path=/'+scope;
+              }
             }
             location.reload();
           }
