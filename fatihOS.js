@@ -717,7 +717,7 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
         loadShot(still);
       }
     }
-    set(cap, 'opacity', ui); set(hint, 'opacity', ui);
+    set(cap, 'opacity', ui); set(cap,'visibility',p >= .06 ? 'hidden' : 'visible'); set(hint, 'opacity', ui);
     set(skip, 'visibility', p >= .76 ? 'hidden' : 'visible');
     set(hint,'visibility',p >= .06 ? 'hidden' : 'visible');
     const join = .36;

@@ -3,10 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; connect-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; connect-src https://fatihbykll.github.io/robots.txt; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fatih Bıyıklı — Portfolio</title>
-<meta name="description" content="Software projects, network security research and CTF notes by Fatih Bıyıklı.">
+<title>Fatih Bıyıklı | Software Engineering and Cybersecurity</title>
+<meta property="og:site_name" content="fatihOS">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fatih Bıyıklı | Software Engineering and Cybersecurity">
+<meta property="og:description" content="Explore Fatih Bıyıklı’s .NET, Angular and Flutter projects, CTF notes and research on anomaly detection in industrial networks.">
+<meta property="og:url" content="https://fatihbykll.github.io/en.html">
+<meta property="og:image" content="https://fatihbykll.github.io/share-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fatih Bıyıklı’s fatihOS desktop and portfolio apps">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fatih Bıyıklı | Software Engineering and Cybersecurity">
+<meta name="twitter:description" content="Explore Fatih Bıyıklı’s .NET, Angular and Flutter projects, CTF notes and research on anomaly detection in industrial networks.">
+<meta name="twitter:image" content="https://fatihbykll.github.io/share-en.jpg">
+<meta name="twitter:image:alt" content="Fatih Bıyıklı’s fatihOS desktop and portfolio apps">
+<meta name="description" content="Explore Fatih Bıyıklı’s .NET, Angular and Flutter projects, CTF notes and research on anomaly detection in industrial networks.">
 <link rel="preload" href="desktop.css" as="style">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,12 +41,8 @@ button{font:inherit;color:inherit}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#071827">
-<meta property="og:locale" content="en_GB">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Fatih Bıyıklı — fatihOS">
-<meta property="og:description" content="Yazılım projelerimi, ağ güvenliği araştırmalarımı ve eğitim historyimi fatihOS desktopnde keşfet.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Fatih Bıyıklı","sameAs":["https://github.com/fatihbykll","https://www.linkedin.com/in/fatihbykl/"],"affiliation":{"@type":"CollegeOrUniversity","name":"Karadeniz Technical University"}}
+{"@context": "https://schema.org", "@type": "ProfilePage", "name": "Fatih Bıyıklı | Software Engineering and Cybersecurity", "description": "Explore Fatih Bıyıklı’s .NET, Angular and Flutter projects, CTF notes and research on anomaly detection in industrial networks.", "inLanguage": "en", "url": "https://fatihbykll.github.io/en.html", "mainEntity": {"@type": "Person", "name": "Fatih Bıyıklı", "sameAs": ["https://github.com/fatihbykll", "https://www.linkedin.com/in/fatihbykl/"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Karadeniz Technical University"}, "@id": "https://fatihbykll.github.io/#fatih", "url": "https://fatihbykll.github.io/en.html", "knowsAbout": [".NET", "Angular", "Flutter", "Industrial network anomaly detection"]}}
 </script>
 <style>
 #intro{position:relative;height:500vh;height:500svh}
@@ -39,7 +52,7 @@ button{font:inherit;color:inherit}
 #vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 70% 55%,transparent 45%,rgba(0,0,0,.55))}
 .cap{position:absolute;left:max(5vw,20px);top:max(4vh,20px);z-index:9}
 .cap b{display:block;font-size:clamp(20px,2.6vw,28px)}
-.cap span{font:13px "JetBrains Mono",monospace;color:var(--dim)}
+.cap .summary-open{padding:0;min-height:36px;background:none;border:0;cursor:pointer;font:13px "JetBrains Mono",monospace;color:var(--dim)}
 .hint{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);z-index:9;display:flex;flex-direction:column;align-items:center;gap:10px;font:13px "JetBrains Mono",monospace;color:var(--dim)}
 .hint i{width:1px;height:44px;background:linear-gradient(var(--cy),transparent);animation:drip 1.8s ease-in-out infinite;transform-origin:top}
 @keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{opacity:0}}
@@ -113,21 +126,23 @@ button{font:inherit;color:inherit}
 @media (max-width:700px){.icons{grid-template-columns:repeat(4,1fr);left:8px;right:8px}.ico{width:auto;min-height:76px}.fm nav{width:100px}.wm{display:none}}
 </style><link rel="stylesheet" href="desktop.css">
 <link rel="canonical" href="https://fatihbykll.github.io/en.html">
-<meta property="og:url" content="https://fatihbykll.github.io/en.html">
-<meta property="og:image" content="https://fatihbykll.github.io/final.png">
-<meta property="og:image:alt" content="Opening scene of the fatihOS portfolio">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="tr" href="https://fatihbykll.github.io/">
 <link rel="alternate" hreflang="en" href="https://fatihbykll.github.io/en.html">
+<link rel="alternate" hreflang="x-default" href="https://fatihbykll.github.io/">
 </head>
 <body>
 <h1 class="sr-only">Fatih Bıyıklı — Software engineering and cybersecurity portfolio</h1>
-<noscript><style>#intro,#os{display:none!important}</style><main style="padding:24px"><h2>Fatih Bıyıklı</h2><p>I study software engineering at Karadeniz Technical University and research industrial networks.</p><a href="https://github.com/fatihbykll">Projects</a> · <a href="CV-Fatih-Biyikli.pdf">CV</a> · <a href="mailto:fatihhbykl@gmail.com">Contact</a></main></noscript>
+<main id="summary" popover="auto" aria-label="Portfolio overview">
+<button type="button" popovertarget="summary" popovertargetaction="hide" aria-label="Close">×</button>
+<h2>Fatih Bıyıklı</h2><p>I study software engineering at Karadeniz Technical University. I build web and mobile apps, research anomaly detection in industrial networks and take part in CTF competitions.</p>
+<h3>Projects</h3><ul><li><a href="https://github.com/fatihbykll/TaskManagementSystem">Task Management System</a> <small>.NET · Angular</small></li><li><a href="https://github.com/fatihbykll/mobilprogramlama_proje">Library reservations</a> <small>Flutter</small></li><li><a href="https://github.com/fatihbykll/e-eczane-demo">E-Eczane</a> <small>Django</small></li><li><a href="https://github.com/fatihbykll/netwatch-demo">NetWatch</a> <small>JavaScript</small></li><li><a href="https://github.com/fatihbykll/veriyapilari">SimpleHashMap</a> <small>Java</small></li><li><a href="https://github.com/fatihbykll/kriptoloji">Cryptography and Network Security</a> <small>Python</small></li><li><a href="https://github.com/fatihbykll/fatihbykll.github.io">fatihOS</a> <small>HTML · CSS · JS</small></li></ul>
+<nav><a href="CV-Fatih-Biyikli.pdf">CV (Turkish PDF)</a> · <a href="https://www.linkedin.com/in/fatihbykl/">LinkedIn</a> · <a href="mailto:fatihhbykl@gmail.com">Contact</a> · <a href="./" hreflang="tr">Türkçe</a></nav></main>
+<noscript><style>#intro,#os,#summary button{display:none!important}#summary{display:block;position:static;margin:4vh auto}</style></noscript>
 
 
 <section id="intro" aria-label="Portfolio">
 <div class="stage" id="stage">
-  <div class="cap" id="cap"><b>Fatih Bıyıklı</b><span>~/portfolio</span></div>
+  <div class="cap" id="cap"><b>Fatih Bıyıklı</b><button class="summary-open" popovertarget="summary">Quick profile ↗</button></div>
   <button class="skip" id="skip" type="button">Skip intro</button>
 
   <div id="cam" aria-hidden="true">

@@ -337,3 +337,13 @@ html[lang=en] .portfolio article[data-group=Research]{--accent:#ffc993}
  .portfolio article[data-group]:has(.project-shot){padding-right:36%}
  .portfolio .project-shot{position:absolute;right:14px;top:18px;width:31%;margin:0}
 }
+
+.cap .summary-open:hover{color:#fff;text-decoration:underline}
+#summary{width:min(92vw,570px);max-height:88svh;overflow:auto;padding:clamp(18px,4vw,32px);color:#ebf5ff;background:#101c30;border:1px solid #354766;border-radius:20px}
+#summary::backdrop{background:#020916ba}
+#summary h2{margin:0;font-size:26px}
+#summary button{float:right;background:#213654;border:none;border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer}
+#summary p,#summary small{color:#c3d5e9}
+#summary a{color:#85e6ff;text-underline-offset:3px}
+#summary ul{list-style:none;padding:0}
+#summary li{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;padding:9px 0;border-top:1px solid #334463}
