@@ -230,7 +230,6 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
   });
   const open = Object.create(null); let zTop = 10, spawn = 0;
   const activeEl = document.getElementById('active');
-  document.getElementById('icons').innerHTML = Object.entries(apps).map(([k, a]) => `<button class="ico" type="button" data-open="${k}"><span class="g">${svg(a.icon)}</span>${a.name}</button>`).join('');
   function drawDock() {
     const dock = document.getElementById('dock');
     if (!dock.children.length) dock.innerHTML = Object.entries(apps).map(([k, a]) =>
@@ -576,8 +575,8 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
 
   // küçük ekrana geçilince pencereleri sığdır
   function reflow() {
+    if (os.hidden || innerWidth <= 730) return;
     const W = os.clientWidth, H = os.clientHeight;
-    if (innerWidth <= 730) return;
     for (const [key, w] of Object.entries(open)) {
       const width = Math.min(apps[key].w, W - 140);
       const height = Math.min(apps[key].h, H - 120);
@@ -613,8 +612,7 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
   const tick = () => {
     document.getElementById('today').textContent=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'short',weekday:'short'});
     clock.textContent = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }); };
-  tick(); setInterval(tick, 15000);
-  drawDock();
+
 
   /* ================= SAHNE / KAMERA =================
      Son karedeki iç ekran köşeleri (960 × 540 referans). */
@@ -713,6 +711,11 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
   function frame(p) {
     if (!prepared && p > 0) {
       prepared = true;
+      os.hidden = false;
+      document.getElementById('icons').innerHTML = Object.entries(apps).map(([k, a]) => `<button class="ico" type="button" data-open="${k}"><span class="g">${svg(a.icon)}</span>${a.name}</button>`).join('');
+      tick();
+      setInterval(tick, 15000);
+      drawDock();
       fontStyle.href = fontStyle.dataset.src;
       if (os.clientWidth > 1250 && os.clientHeight > 640) openApp('term');
       openApp('about');
