@@ -27,5 +27,5 @@ jobs:
           for file in *.js; do node --check "$file"; done
           for page in index.html en.html; do
             npx --yes lighthouse@13.9.1 "http://127.0.0.1:8944/$page" --chrome-flags="--headless --no-sandbox" --output=json --output-path=/tmp/report.json --quiet
-            node -e 'const c=require("/tmp/report.json").categories; for(const k of ["performance","accessibility","best-practices","seo"]){console.log(k,c[k].score);if(c[k].score<0.9)process.exitCode=1}'
+            node -e 'const {categories:c,audits}=require("/tmp/report.json");for(const id of ["largest-contentful-paint","total-blocking-time","cumulative-layout-shift"])console.log(id,audits[id].displayValue); for(const k of ["performance","accessibility","best-practices","seo"]){console.log(k,c[k].score);if(c[k].score<0.9)process.exitCode=1}'
           done

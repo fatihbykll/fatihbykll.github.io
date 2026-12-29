@@ -709,7 +709,14 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
   let secondReady=false;
   second.addEventListener('loadeddata',()=>{secondReady=true; kick();});
   still.addEventListener('load',()=>kick());
+  let prepared = false;
   function frame(p) {
+    if (!prepared && p > 0) {
+      prepared = true;
+      fontStyle.href = fontStyle.dataset.src;
+      if (os.clientWidth > 1250 && os.clientHeight > 640) openApp('term');
+      openApp('about');
+    }
     const { vw, vh, L, T, OW, OH, s, ox } = G;
 
     const ui = (1 - clamp(p / .06)).toFixed(3);
@@ -811,7 +818,6 @@ else fontStyle.addEventListener('load', () => { fontStyle.media='all'; }, {once:
     scrollTo({top:G.top + G.total, behavior:'instant'});
   }
   cur = target(); frame(cur);
-  if (os.clientWidth > 1250 && os.clientHeight > 640) openApp('term');
-  openApp('about');
+
 
 }
