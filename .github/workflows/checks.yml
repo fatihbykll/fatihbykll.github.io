@@ -1,0 +1,31 @@
+name: Portfolio checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '27 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Test both languages locally
+        run: |
+          python3 -m http.server 8944 --bind 127.0.0.1 &
+          trap 'kill $!' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8944/ -o /dev/null
+          python3 .github/check.py
+          for file in *.js; do node --check "$file"; done
+          for page in index.html en.html; do
+            npx --yes lighthouse@13.9.1 "http://127.0.0.1:8944/$page" --chrome-flags="--headless --no-sandbox" --output=json --output-path=/tmp/report.json --quiet
+            node -e 'const c=require("/tmp/report.json").categories; for(const k of ["performance","accessibility","best-practices","seo"]){console.log(k,c[k].score);if(c[k].score<0.9)process.exitCode=1}'
+          done

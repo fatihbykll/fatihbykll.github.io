@@ -342,8 +342,28 @@ html[lang=en] .portfolio article[data-group=Research]{--accent:#ffc993}
 #summary{width:min(92vw,570px);max-height:88svh;overflow:auto;padding:clamp(18px,4vw,32px);color:#ebf5ff;background:#101c30;border:1px solid #354766;border-radius:20px}
 #summary::backdrop{background:#020916ba}
 #summary h2{margin:0;font-size:26px}
-#summary button{float:right;background:#213654;border:none;border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer}
+#summary > button{float:right;background:#213654;border:none;border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer}
 #summary p,#summary small{color:#c3d5e9}
 #summary a{color:#85e6ff;text-underline-offset:3px}
 #summary ul{list-style:none;padding:0}
 #summary li{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;padding:9px 0;border-top:1px solid #334463}
+
+.analytics-dialog{margin:auto;width:min(90vw,420px);padding:24px;background:#081b27;color:#e4f5ff;border:1px solid #27647e;border-radius:18px;line-height:1.55}
+.analytics-dialog::backdrop{background:#020810bb}
+.analytics-dialog p{margin:16px 0}
+.analytics-dialog a{color:#59deff}
+.analytics-dialog form{display:flex;gap:12px}
+.analytics-dialog button,analytics-choice button.analytics-choice{position:static;display:inline-block;width:auto;height:auto;min-height:44px;margin:8px 0;padding:8px 12px;color:#83e5ff;background:#0c293b;border:1px solid #246780;border-radius:10px;cursor:pointer}
+
+@media(max-width:730px){
+ .win .tb{height:46px;gap:4px;padding-right:2px}
+ .win .tb button{width:44px;height:44px;touch-action:manipulation}
+ #dock{max-width:98vw;gap:1px;padding:3px}
+ #dock button{width:min(9.2vw,44px);height:44px;touch-action:manipulation}
+ #summary > button,.cap .summary-open{min-height:44px}
+ .win input:not([type=checkbox]){font-size:16px}
+ .win .wb{scroll-padding-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ #dock button,#icons .g,.win{transition:none}
+}
